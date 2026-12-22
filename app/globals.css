@@ -1,0 +1,300 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-sea: var(--sea);
+  --color-sea-soft: var(--sea-soft);
+  --color-paper: var(--paper);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.4);
+  --radius-4xl: calc(var(--radius) * 3);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Malabar Coast palette: deep abyssal teal-slate, warm alabaster, burnished marigold & bronze, lagoon teal */
+  --background: #faf7f2;
+  --foreground: #0a1a1f;
+  --card: #ffffff;
+  --card-foreground: #0a1a1f;
+  --popover: #ffffff;
+  --popover-foreground: #0a1a1f;
+  --primary: #0a1a1f;
+  --primary-foreground: #faf7f2;
+  --secondary: #f1ece3;
+  --secondary-foreground: #0a1a1f;
+  --muted: #f1ece3;
+  --muted-foreground: #4e5d5a;
+  --accent: #e89b3c;
+  --accent-foreground: #0a1a1f;
+  --accent-ink: #9a5609;
+  --destructive: #b3261e;
+  --border: #e5ddd0;
+  --input: #ddd3c4;
+  --ring: #e89b3c;
+  --night: #0a1a1f;
+  --night-deep: #061114;
+  --sea: #125e64;
+  --sea-soft: #e6f0f0;
+  --paper: #faf7f2;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal chip strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clean section markers (WCAG AA on light surfaces, warm marigold on dark) */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  background: var(--accent-ink);
+  flex-shrink: 0;
+}
+
+.eyebrow-dark {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eyebrow-dark::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid var(--input);
+  background: var(--background);
+  padding: 0.8rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.field::placeholder {
+  color: color-mix(in oklab, var(--muted-foreground) 72%, transparent);
+}
+
+.field:focus-visible {
+  background: var(--card);
+  border-color: var(--sea);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--sea) 18%, transparent);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Fast, crisp hero animations */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-copy > * {
+  animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-copy > *:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.hero-copy > *:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.hero-copy > *:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.hero-copy > *:nth-child(5) {
+  animation-delay: 180ms;
+}
+
+.panel-enter {
+  animation: rise-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered reveal transitions */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translate3d(0, 18px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(18px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.97) translate3d(0, 12px, 0);
+}
+
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Itinerary dialog */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+.dialog-backdrop {
+  animation: fade-in 200ms ease both;
+}
+
+.dialog-popup {
+  animation: dialog-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .panel-enter,
+  .dialog-backdrop,
+  .dialog-popup {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
